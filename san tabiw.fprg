@@ -4,30 +4,42 @@
         <attribute name="name" value="san tabiw"/>
         <attribute name="authors" value="8Taq"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-18 03:33:06 "/>
+        <attribute name="saved" value="2026-12-20 11:19:49 "/>
         <attribute name="created" value="OFRhcTtESUdJVEFMX1VaOzIwMjYtMTItMTY7IjAyOjU3OjExICI7MjMyMQ=="/>
-        <attribute name="edited" value="OFRhcTtESUdJVEFMX1VaOzIwMjYtMTItMTg7IjAzOjMzOjA2ICI7MjsyNDMx"/>
+        <attribute name="edited" value="OFRhcTtESUdJVEFMX1VaOzIwMjYtMTItMjA7IjExOjE5OjQ5ICI7MzsyNDM1"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
-            <declare name="jasirinSan, san" type="Integer" array="False" size=""/>
+            <declare name="jasirinSan, san, urinis" type="Integer" array="False" size=""/>
+            <assign variable="urinis" expression="1"/>
             <assign variable="jasirinSan" expression="67"/>
             <output expression="&quot;sandi tap (1-100)&quot;" newline="True"/>
             <input variable="san"/>
-            <while expression="san !=jasirinSan">
+            <while expression="(san !=jasirinSan) and (urinis&lt;7)">
                 <if expression="san &lt; jasirinSan">
                     <then>
+                        <output expression="&quot;urinis &quot; &amp; urinis" newline="True"/>
                         <output expression="&quot;Ulkenrek san ayt&quot;" newline="True"/>
                     </then>
                     <else>
+                        <output expression="&quot;urinis &quot; &amp; urinis" newline="True"/>
                         <output expression="&quot;Kishirek san ayt&quot;" newline="True"/>
                     </else>
                 </if>
                 <output expression="&quot;Sandi tap (1-100)&quot;" newline="True"/>
                 <input variable="san"/>
+                <assign variable="urinis" expression="urinis+1"/>
             </while>
-            <output expression="&quot;Taptin! &quot; &amp; jasirinSan" newline="True"/>
+            <if expression="urinis&lt;7">
+                <then>
+                    <output expression="&quot;Sen &quot;&amp; urinis &amp; &quot; urinista taptin &quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Utildin&quot;" newline="True"/>
+                    <output expression="&quot;Jasirin san &quot; &amp; jasirinSan &amp; &quot; edi&quot;" newline="True"/>
+                </else>
+            </if>
         </body>
     </function>
 </flowgorithm>
